@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Солярная Ауксилия 3.0 — гайд по покупкам</title>
+<meta name="description" content="Красивый гайд по Солярной Ауксилии в 3-й редакции Horus Heresy: тир-лист юнитов, три архетипа армии, план покупок от 1000 до 3000 очков.">
+<meta name="theme-color" content="#080a09">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="Солярная Ауксилия 3.0 — гайд по покупкам">
+<meta property="og:description" content="Тир-лист юнитов, три архетипа армии и план покупок для Solar Auxilia в 3-й редакции Horus Heresy.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%230a0c0a'/><circle cx='32' cy='32' r='12' fill='none' stroke='%23c9a45c' stroke-width='3'/><g stroke='%23c9a45c' stroke-width='2'><path d='M32 8v8M32 48v8M8 32h8M48 32h8M15 15l6 6M43 43l6 6M49 15l-6 6M21 43l-6 6'/></g></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#080a09;
+    --bg-2:#0c0f0d;
+    --panel:#111511;
+    --panel-2:#151a15;
+    --text:#ece7d8;
+    --muted:#a5a093;
+    --dim:#6d6e63;
+    --gold:#c9a45c;
+    --gold-bright:#ecd49a;
+    --brass:#8a6d3b;
+    --green:#8fae86;
+    --red:#b4473a;
+    --blue:#8aa6b8;
+    --line:rgba(201,164,92,.16);
+    --line-strong:rgba(201,164,92,.38);
+    --font-display:"Cormorant Garamond", Georgia, serif;
+    --font-body:"Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono:"JetBrains Mono", Consolas, monospace;
+    --max:1240px;
+    --radius:20px;
+    --ease:cubic-bezier(.2,.7,.2,1);
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--font-body);
+    font-size:16px;
+    line-height:1.65;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:-2;
+    pointer-events:none;
+    background:
+      radial-gradient(1100px 760px at 82% -8%, rgba(201,164,92,.11), transparent 60%),
+      radial-gradient(900px 620px at -10% 18%, rgba(95,143,127,.06), transparent 62%),
+      radial-gradient(700px 700px at 50% 110%, rgba(180,71,58,.04), transparent 60%);
+  }
+  body::after{
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:-1;
+    pointer-events:none;
+    opacity:.03;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode:overlay;
+  }
+  ::selection{background:var(--gold);color:#0b0d0a}
+  a{color:var(--gold);text-decoration:none}
+  img,svg{display:block;max-width:100%}
+  button{font:inherit}
+  [hidden]{display:none !important}
+  :focus-visible{outline:2px solid var(--gold-bright);outline-offset:4px;border-radius:4px}
+  ::-webkit-scrollbar{width:11px}
+  ::-webkit-scrollbar-track{background:#0a0d0b}
+  ::-webkit-scrollbar-thumb{background:#2a2d26;border:3px solid #0a0d0b;border-radius:99px}
+  ::-webkit-scrollbar-thumb:hover{background:var(--brass)}
+
+  .container{width:min(var(--max), calc(100% - 2.8rem));margin-inline:auto}
+  .mono{font-family:var(--font-mono)}
+  .kicker{
+    display:inline-flex;align-items:center;gap:.7rem;
+    font-family:var(--font-mono);font-size:.67rem;font-weight:500;
+    letter-spacing:.2em;text-transform:uppercase;color:var(--gold);
+  }
+  .kicker::before{content:"";width:28px;height:1px;background:var(--gold);opacity:.7}
+  .display{font-family:var(--font-display);font-weight:600;line-height:.95;letter-spacing:-.01em}
+  .lead{color:var(--muted);font-size:clamp(.98rem,1.2vw,1.08rem);max-width:52ch}
+
+  /* ---------- header ---------- */
+  .progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:80;background:transparent}
+  .progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brass),var(--gold-bright));box-shadow:0 0 12px rgba(201,164,92,.6)}
+  .site-header{position:fixed;top:0;left:0;right:0;z-index:60;transition:background .35s,border-color .35s,backdrop-filter .35s;border-bottom:1px solid transparent}
+  .site-header.is-scrolled{background:rgba(8,10,9,.82);backdrop-filter:blur(16px);border-bottom-color:var(--line)}
+  .header-inner{width:min(var(--max), calc(100% - 2.8rem));margin-inline:auto;height:78px;display:flex;align-items:center;gap:2rem}
+  .brand{display:flex;align-items:center;gap:.8rem;color:var(--text);flex:0 0 auto}
+  .brand svg{width:36px;height:36px;flex:0 0 auto}
+  .brand-text{font-family:var(--font-mono);font-size:.8rem;letter-spacing:.18em;line-height:1.15;text-transform:uppercase}
+  .brand-text small{display:block;color:var(--muted);font-size:.55rem;letter-spacing:.15em;margin-top:.2rem}
+  .desktop-nav{margin-left:auto;display:flex;align-items:center;gap:1.55rem}
+  .desktop-nav a{position:relative;padding:.4rem 0;color:var(--muted);font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;transition:color .25s}
+  .desktop-nav a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+  .desktop-nav a:hover,.desktop-nav a.is-active{color:var(--text)}
+  .desktop-nav a:hover::after,.desktop-nav a.is-active::after{transform:scaleX(1)}
+  .header-cta{flex:0 0 auto}
+  .menu-toggle{display:none;width:44px;height:44px;border:1px solid var(--line);background:rgba(255,255,255,.02);border-radius:50%;cursor:pointer;position:relative;z-index:70;padding:0}
+  .menu-toggle span{position:absolute;left:13px;right:13px;height:1px;background:var(--gold-bright);transition:transform .3s,opacity .3s;top:50%}
+  .menu-toggle span:nth-child(1){transform:translateY(-5px)}
+  .menu-toggle span:nth-child(2){transform:translateY(0)}
+  .menu-toggle span:nth-child(3){transform:translateY(5px)}
+  .menu-toggle.is-open span:nth-child(1){transform:rotate(45deg)}
+  .menu-toggle.is-open span:nth-child(2){opacity:0}
+  .menu-toggle.is-open span:nth-child(3){transform:rotate(-45deg)}
+
+  .mobile-menu{position:fixed;inset:0;z-index:55;background:rgba(7,9,8,.98);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.4rem;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s,visibility .35s}
+  .mobile-menu.is-open{opacity:1;visibility:visible;pointer-events:auto}
+  .mobile-menu a{font-family:var(--font-display);font-size:clamp(2rem,8vw,3rem);line-height:1.2;color:var(--text);padding:.25rem 0}
+  .mobile-menu a:hover{color:var(--gold)}
+  .mobile-menu .mm-note{margin-top:2rem;font-family:var(--font-mono);font-size:.62rem;letter-spacing:.2em;color:var(--dim);text-transform:uppercase}
+
+  /* ---------- buttons ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.65rem;
+    padding:.92rem 1.45rem;border-radius:999px;border:1px solid transparent;
+    font-size:.72rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;
+    cursor:pointer;transition:transform .3s var(--ease),box-shadow .3s,border-color .3s,background .3s;
+    white-space:nowrap;
+  }
+  .btn svg{width:14px;height:14px;flex:0 0 auto}
+  .btn-primary{background:linear-gradient(135deg,var(--gold-bright),var(--gold));color:#12100a;box-shadow:0 12px 34px rgba(201,164,92,.18)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 18px 44px rgba(201,164,92,.28)}
+  .btn-ghost{background:rgba(255,255,255,.02);border-color:var(--line-strong);color:var(--text)}
+  .btn-ghost:hover{border-color:var(--gold);background:rgba(201,164,92,.06);transform:translateY(-2px)}
+  .btn-small{padding:.68rem 1.05rem;font-size:.62rem}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;padding:140px 0 72px;min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:hidden}
+  .hero .container{display:grid;grid-template-columns:1.06fr .94fr;gap:clamp(2rem,5vw,4.5rem);align-items:center;position:relative;z-index:1}
+  .hero-kicker{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin-bottom:1.5rem}
+  .hero-kicker .edition{border:1px solid var(--line-strong);border-radius:999px;padding:.22rem .55rem;font-family:var(--font-mono);font-size:.58rem;letter-spacing:.15em;color:var(--gold-bright)}
+  .hero h1{font-family:var(--font-display);font-weight:600;font-size:clamp(3.7rem,8.6vw,7.6rem);line-height:.84;text-transform:uppercase;margin:0 0 1.7rem;letter-spacing:.005em}
+  .hero h1 .solid{display:block;background:linear-gradient(180deg,#f5e6bd 0%,var(--gold) 56%,#8a6d3b 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 44px rgba(201,164,92,.16))}
+  .hero h1 .outline{display:block;color:rgba(236,212,154,.04);-webkit-text-stroke:1px rgba(236,212,154,.5);text-stroke:1px rgba(236,212,154,.5)}
+  .hero-lead{max-width:56ch;color:var(--muted);font-size:clamp(1rem,1.25vw,1.1rem);margin:0}
+  .hero-lead strong{color:var(--text);font-weight:600}
+  .hero-actions{display:flex;gap:.8rem;flex-wrap:wrap;margin:2rem 0 2.4rem}
+  .hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;border-top:1px solid var(--line);padding-top:1.3rem}
+  .stat b{display:block;font-family:var(--font-mono);font-weight:500;font-size:1.35rem;color:var(--gold-bright);line-height:1.1}
+  .stat span{display:block;margin-top:.28rem;font-size:.62rem;line-height:1.35;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+  .hero-note{margin-top:1.4rem;font-size:.7rem;color:var(--dim);letter-spacing:.03em}
+
+  .hero-map-wrap{position:relative;justify-self:end;width:min(100%,555px);animation:floatMap 9s ease-in-out infinite}
+  @keyframes floatMap{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+  .hero-map{position:relative;aspect-ratio:1;border:1px solid var(--line);border-radius:28px;overflow:hidden;background:#090c0a;box-shadow:0 40px 100px rgba(0,0,0,.55),inset 0 0 90px rgba(201,164,92,.035)}
+  .hero-map svg{width:100%;height:100%}
+  .hero-map .scan{animation:scan 7.5s linear infinite}
+  @keyframes scan{0%{transform:translateY(-90px)}100%{transform:translateY(690px)}}
+  .hud-corner{position:absolute;width:17px;height:17px;border-color:var(--gold);opacity:.7;pointer-events:none}
+  .hud-corner.tl{top:14px;left:14px;border-top:1px solid;border-left:1px solid}
+  .hud-corner.tr{top:14px;right:14px;border-top:1px solid;border-right:1px solid}
+  .hud-corner.bl{bottom:14px;left:14px;border-bottom:1px solid;border-left:1px solid}
+  .hud-corner.br{bottom:14px;right:14px;border-bottom:1px solid;border-right:1px solid}
+  .float-stat{position:absolute;z-index:2;padding:.62rem .8rem;border:1px solid var(--line);border-radius:12px;background:rgba(9,12,10,.82);backdrop-filter:blur(12px);box-shadow:0 14px 30px rgba(0,0,0,.35)}
+  .float-stat b{display:block;font-family:var(--font-mono);font-size:.92rem;color:var(--gold-bright);line-height:1.1}
+  .float-stat span{display:block;font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:.2rem}
+  .stat-1{top:20%;left:-7%;animation:floatChip 7s ease-in-out infinite}
+  .stat-2{right:-6%;top:47%;animation:floatChip 8s ease-in-out infinite .8s}
+  .stat-3{bottom:6%;left:5%;animation:floatChip 9s ease-in-out infinite .4s}
+  @keyframes floatChip{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+
+  /* ---------- ticker ---------- */
+  .ticker{border-top:1px solid rgba(255,255,255,.05);border-bottom:1px solid rgba(255,255,255,.05);background:#0a0d0b;overflow:hidden;padding:.85rem 0}
+  .ticker-track{display:flex;align-items:center;gap:2.2rem;width:max-content;animation:ticker 55s linear infinite}
+  .ticker:hover .ticker-track{animation-play-state:paused}
+  .ticker-track span{font-family:var(--font-mono);font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
+  .ticker-track span::after{content:"";display:inline-block;width:5px;height:5px;margin-left:2.2rem;background:var(--brass);transform:rotate(45deg);vertical-align:middle;opacity:.7}
+  @keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+  /* ---------- sections ---------- */
+  .section{position:relative;padding:clamp(4.4rem,8.5vw,7.6rem) 0;border-top:1px solid rgba(255,255,255,.045)}
+  .section-alt{background:linear-gradient(180deg,rgba(255,255,255,.017),rgba(255,255,255,0) 50%,rgba(255,255,255,.012))}
+  .section > .container{position:relative;z-index:1}
+  .section-ghost{position:absolute;right:1.5%;top:1.4rem;z-index:0;font-family:var(--font-display);font-weight:600;font-size:clamp(8rem,17vw,15rem);line-height:.75;color:transparent;-webkit-text-stroke:1px rgba(201,164,92,.055);pointer-events:none;user-select:none}
+  .section-head{display:grid;grid-template-columns:1.06fr .94fr;gap:clamp(1.4rem,4vw,4rem);align-items:end;margin-bottom:clamp(2rem,4vw,3.4rem)}
+  .section-head h2{font-family:var(--font-display);font-weight:600;font-size:clamp(2.35rem,4.6vw,4rem);line-height:1;margin:.55rem 0 0;text-wrap:balance}
+  .section-head .lead{margin:0;padding-bottom:.2rem}
+  .section-head .lead strong{color:var(--text);font-weight:600}
+
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .75s ease,transform .75s var(--ease);transition-delay:var(--d,0ms)}
+  .reveal.is-in{opacity:1;transform:none}
+  html:not(.js) .reveal{opacity:1;transform:none}
+
+  /* ---------- verdict / info ---------- */
+  .verdict{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.5rem,4vw,3.2rem);align-items:center;padding:clamp(1.5rem,3.5vw,2.7rem);border:1px solid var(--line);border-radius:var(--radius);background:radial-gradient(900px 240px at 0% 0%,rgba(201,164,92,.08),transparent 70%),var(--panel);margin-bottom:1rem}
+  .verdict blockquote{margin:0;font-family:var(--font-display);font-style:italic;font-weight:500;font-size:clamp(1.8rem,3.3vw,2.9rem);line-height:1.02}
+  .verdict blockquote em{font-style:normal;color:var(--gold-bright)}
+  .verdict-side p{margin:0;color:var(--muted);font-size:.9rem}
+  .verdict-side .tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem}
+  .tag{display:inline-flex;align-items:center;gap:.4rem;border:1px solid var(--line);border-radius:999px;padding:.3rem .6rem;font-family:var(--font-mono);font-size:.56rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .tag i{width:5px;height:5px;border-radius:50%;background:var(--gold);display:block}
+  .info-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin-top:.9rem}
+  .info-card{padding:1.25rem;border:1px solid rgba(255,255,255,.06);border-radius:16px;background:rgba(255,255,255,.016);transition:border-color .3s,background .3s}
+  .info-card:hover{border-color:var(--line);background:rgba(255,255,255,.026)}
+  .info-card h3{margin:.6rem 0 .4rem;font-size:.92rem;font-weight:700}
+  .info-card p{margin:0;color:var(--muted);font-size:.82rem;line-height:1.55}
+  .info-icon{width:28px;height:28px;color:var(--gold)}
+
+  /* ---------- mechanics ---------- */
+  .mech-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;position:relative}
+  .mech-card{position:relative;padding:1.7rem 1.5rem;border:1px solid var(--line);border-radius:18px;background:linear-gradient(160deg,rgba(255,255,255,.03),rgba(255,255,255,.008));overflow:hidden}
+  .mech-num{font-family:var(--font-mono);font-size:.62rem;letter-spacing:.18em;color:var(--gold)}
+  .mech-card h3{font-family:var(--font-display);font-weight:600;font-size:1.7rem;line-height:1.1;margin:.55rem 0 .7rem}
+  .mech-card p{margin:0;color:var(--muted);font-size:.86rem}
+  .mech-card::after{content:"";position:absolute;right:-30px;bottom:-40px;width:120px;height:120px;border:1px solid rgba(201,164,92,.12);border-radius:50%}
+  .notes{margin-top:.9rem;display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
+  .note{display:flex;gap:.8rem;padding:1rem 1.1rem;border:1px solid rgba(255,255,255,.06);border-radius:14px;background:rgba(0,0,0,.14)}
+  .note b{font-family:var(--font-mono);font-size:.65rem;color:var(--gold);flex:0 0 auto}
+  .note p{margin:0;color:var(--muted);font-size:.8rem;line-height:1.5}
+
+  /* ---------- featured ---------- */
+  .featured{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.4rem,4vw,2.6rem);align-items:center;padding:clamp(1.4rem,3vw,2.2rem);border:1px solid var(--line-strong);border-radius:var(--radius);background:linear-gradient(135deg,rgba(201,164,92,.13),rgba(17,21,17,.92) 48%);margin-bottom:1.1rem;position:relative;overflow:hidden}
+  .featured::before{content:"";position:absolute;right:-60px;top:-90px;width:260px;height:260px;border:1px solid rgba(201,164,92,.18);border-radius:50%;pointer-events:none}
+  .featured::after{content:"";position:absolute;right:-10px;top:-40px;width:150px;height:150px;border:1px solid rgba(201,164,92,.14);border-radius:50%;pointer-events:none}
+  .featured-tag{display:inline-flex;align-items:center;gap:.45rem;font-family:var(--font-mono);font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-bright);border:1px solid var(--line-strong);border-radius:999px;padding:.28rem .6rem;margin-bottom:.8rem}
+  .featured h3{font-family:var(--font-display);font-weight:600;font-size:clamp(1.9rem,3.2vw,2.7rem);line-height:1;margin:0 0 .6rem}
+  .featured p{margin:0;color:var(--muted);font-size:.9rem;max-width:50ch}
+  .price-box{position:relative;z-index:1;border:1px solid var(--line);border-radius:16px;padding:1rem 1.15rem;background:rgba(7,10,8,.35)}
+  .price-row{display:flex;justify-content:space-between;gap:1rem;padding:.42rem 0;border-bottom:1px dashed rgba(255,255,255,.07);font-size:.78rem;color:var(--muted)}
+  .price-row span:last-child{font-family:var(--font-mono);color:var(--text);white-space:nowrap}
+  .price-row.total{border-bottom:0;padding-top:.6rem;color:var(--muted)}
+  .price-row.box{color:var(--gold-bright);font-weight:700}
+  .price-row.box span:last-child{color:var(--gold-bright);font-size:1.05rem}
+  .save-line{margin-top:.35rem;font-family:var(--font-mono);font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:var(--green)}
+
+  /* ---------- tier cards ---------- */
+  .filters{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;margin-bottom:1.15rem}
+  .filter-btn{border:1px solid rgba(255,255,255,.09);background:transparent;color:var(--muted);border-radius:999px;padding:.42rem .8rem;font-family:var(--font-mono);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:all .25s}
+  .filter-btn:hover{border-color:var(--line-strong);color:var(--text)}
+  .filter-btn.is-active{background:var(--gold);border-color:var(--gold);color:#10120e}
+  .tier-count{margin-left:auto;font-family:var(--font-mono);font-size:.62rem;letter-spacing:.1em;color:var(--dim)}
+  .tier-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem}
+  .card{position:relative;display:flex;flex-direction:column;padding:1.35rem;border:1px solid rgba(255,255,255,.075);border-radius:17px;background:linear-gradient(160deg,rgba(255,255,255,.028),rgba(255,255,255,.007));overflow:hidden;transition:transform .35s var(--ease),border-color .35s,background .35s}
+  .card:hover{transform:translateY(-4px);border-color:var(--line-strong);background:linear-gradient(160deg,rgba(255,255,255,.04),rgba(255,255,255,.01))}
+  .card::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(201,164,92,.1),transparent 46%)}
+  .card:hover::after{opacity:1}
+  .tier-card[data-tier="s"]{border-color:rgba(201,164,92,.3);background:linear-gradient(160deg,rgba(201,164,92,.07),rgba(255,255,255,.008) 46%)}
+  .tier-card[data-tier="s"]::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--gold-bright),rgba(201,164,92,.05))}
+  .tier-top{display:flex;align-items:flex-start;gap:.85rem;margin-bottom:.75rem}
+  .tier-badge{flex:0 0 auto;width:40px;height:40px;display:grid;place-items:center;border-radius:10px;border:1px solid rgba(255,255,255,.12);font-family:var(--font-mono);font-size:.92rem;font-weight:500;color:var(--muted);background:rgba(255,255,255,.02)}
+  .tier-card[data-tier="s"] .tier-badge{background:linear-gradient(135deg,var(--gold-bright),var(--gold));border-color:transparent;color:#10120e;box-shadow:0 8px 20px rgba(201,164,92,.18)}
+  .tier-card[data-tier="a"] .tier-badge{background:rgba(143,174,134,.13);border-color:rgba(143,174,134,.35);color:#b9d6b2}
+  .tier-card[data-tier="b"] .tier-badge{background:rgba(138,166,184,.12);border-color:rgba(138,166,184,.3);color:#b7cedb}
+  .tier-card[data-tier="c"] .tier-badge{background:rgba(180,71,58,.1);border-color:rgba(180,71,58,.3);color:#d99b92}
+  .tier-card h3{margin:0;font-size:1.02rem;line-height:1.3;font-weight:700;letter-spacing:.005em}
+  .role{margin:.28rem 0 0;font-family:var(--font-mono);font-size:.55rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+  .card-text{margin:0 0 1.05rem;font-size:.83rem;line-height:1.58;color:var(--muted)}
+  .card-text b{color:var(--text);font-weight:600}
+  .card-meta{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:auto;padding-top:.8rem;border-top:1px solid rgba(255,255,255,.06)}
+  .card-meta span{font-family:var(--font-mono);font-size:.56rem;letter-spacing:.06em;color:var(--muted);border:1px solid rgba(255,255,255,.075);padding:.22rem .45rem;border-radius:999px;white-space:nowrap}
+  .card-meta b{color:var(--text);font-weight:500}
+
+  /* ---------- builds ---------- */
+  .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:.55rem;margin-bottom:.9rem}
+  .tab{text-align:left;padding:.9rem 1.1rem;border:1px solid rgba(255,255,255,.08);border-radius:15px;background:rgba(255,255,255,.012);color:var(--text);cursor:pointer;transition:all .3s}
+  .tab:hover{border-color:var(--line);background:rgba(255,255,255,.025)}
+  .tab.is-active{border-color:var(--line-strong);background:linear-gradient(160deg,rgba(201,164,92,.14),rgba(255,255,255,.02))}
+  .tab-num{display:block;font-family:var(--font-mono);font-size:.56rem;letter-spacing:.15em;color:var(--gold)}
+  .tab-name{display:block;font-family:var(--font-display);font-weight:600;font-size:1.5rem;line-height:1.1;margin:.15rem 0 .1rem}
+  .tab small{display:block;font-size:.65rem;letter-spacing:.05em;color:var(--muted)}
+  .tab-panel{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(1.4rem,3.5vw,2.8rem);border:1px solid var(--line);border-radius:22px;padding:clamp(1.3rem,3vw,2.3rem);background:var(--panel)}
+  .build-lead{margin:0 0 1.1rem;color:var(--muted);font-size:.95rem}
+  .build-main h3,.doctrine h3{font-family:var(--font-display);font-weight:600;font-size:1.55rem;line-height:1.1;margin:0 0 .6rem}
+  .checklist{list-style:none;padding:0;margin:0 0 1.3rem;display:grid;grid-template-columns:1fr 1fr;gap:.4rem .9rem}
+  .checklist li{position:relative;padding-left:1.15rem;font-size:.82rem;line-height:1.45;color:var(--text)}
+  .checklist li::before{content:"";position:absolute;left:0;top:.5em;width:7px;height:7px;border:1px solid var(--gold);transform:rotate(45deg);background:rgba(201,164,92,.15)}
+  .proscons{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+  .pc{padding:.9rem 1rem;border:1px solid rgba(255,255,255,.06);border-radius:13px;background:rgba(0,0,0,.14)}
+  .pc h4{margin:0 0 .4rem;font-family:var(--font-mono);font-size:.55rem;letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
+  .pc.bad h4{color:#d99b92}
+  .pc ul{list-style:none;margin:0;padding:0}
+  .pc li{position:relative;padding-left:.85rem;font-size:.74rem;line-height:1.45;color:var(--muted);margin-bottom:.2rem}
+  .pc li::before{content:"+";position:absolute;left:0;color:var(--green)}
+  .pc.bad li::before{content:"−";color:#d99b92}
+  .doctrine{border:1px solid var(--line);border-radius:17px;padding:1.25rem;background:rgba(0,0,0,.18)}
+  .doctrine .rule{font-size:.82rem;line-height:1.55;color:var(--muted);margin:0 0 1rem}
+  .doctrine .rule b{color:var(--text)}
+  .comp-row{display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:.55rem;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:.28rem}
+  .comp-bar{height:5px;border-radius:99px;background:rgba(255,255,255,.06);overflow:hidden;margin-bottom:.65rem}
+  .comp-bar span{display:block;height:100%;width:var(--w);background:linear-gradient(90deg,var(--gold-bright),var(--brass));border-radius:99px}
+  .doctrine-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;margin-top:1rem;padding-top:.85rem;border-top:1px solid rgba(255,255,255,.07)}
+  .doctrine-stats b{display:block;font-family:var(--font-mono);font-size:.82rem;color:var(--gold-bright)}
+  .doctrine-stats span{display:block;font-size:.52rem;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+
+  /* ---------- timeline ---------- */
+  .timeline{position:relative;display:grid;gap:1rem}
+  .timeline::before{content:"";position:absolute;left:27px;top:12px;bottom:12px;width:1px;background:linear-gradient(180deg,var(--gold),rgba(201,164,92,.06))}
+  .step{display:grid;grid-template-columns:56px 1fr;gap:1.2rem;align-items:start;position:relative}
+  .step-node{width:56px;height:56px;border-radius:50%;border:1px solid var(--line-strong);background:var(--bg);display:grid;place-items:center;font-family:var(--font-mono);font-size:.82rem;color:var(--gold-bright);position:relative;z-index:1}
+  .step:first-child .step-node{background:linear-gradient(135deg,var(--gold-bright),var(--gold));color:#10120e;border-color:transparent;box-shadow:0 10px 30px rgba(201,164,92,.2)}
+  .step-body{border:1px solid rgba(255,255,255,.075);border-radius:18px;padding:1.2rem 1.35rem;background:rgba(255,255,255,.016)}
+  .step-label{font-family:var(--font-mono);font-size:.56rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold)}
+  .step-body h3{font-family:var(--font-display);font-weight:600;font-size:1.55rem;line-height:1.1;margin:.25rem 0 .7rem}
+  .step-list{list-style:none;padding:0;margin:0 0 .8rem;display:grid;grid-template-columns:1fr 1fr;gap:.3rem .9rem}
+  .step-list li{position:relative;padding-left:1rem;font-size:.79rem;color:var(--muted)}
+  .step-list li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;background:var(--brass);border-radius:50%}
+  .chips{display:flex;flex-wrap:wrap;gap:.35rem}
+  .chip{font-family:var(--font-mono);font-size:.55rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border:1px solid rgba(255,255,255,.08);padding:.24rem .5rem;border-radius:999px}
+  .chip.gold{color:var(--gold-bright);border-color:var(--line-strong)}
+  .plan-note{margin-top:1rem;padding:1rem 1.2rem;border-left:2px solid var(--line-strong);background:rgba(201,164,92,.04);border-radius:0 12px 12px 0;color:var(--muted);font-size:.84rem}
+  .plan-note b{color:var(--text)}
+
+  /* ---------- warnings ---------- */
+  .warning-list{display:grid;gap:.55rem}
+  details.warning{border:1px solid rgba(180,71,58,.2);border-radius:14px;background:rgba(180,71,58,.035);padding:0 1.1rem;transition:background .3s,border-color .3s}
+  details.warning:hover{background:rgba(180,71,58,.055);border-color:rgba(180,71,58,.32)}
+  details.warning summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:.9rem;padding:.95rem 0;font-weight:600;font-size:.93rem}
+  details.warning summary::-webkit-details-marker{display:none}
+  .warn-idx{font-family:var(--font-mono);font-size:.6rem;color:#d99b92;letter-spacing:.08em;flex:0 0 auto}
+  .warn-plus{margin-left:auto;color:#d99b92;font-family:var(--font-mono);font-size:1rem;line-height:1;transition:transform .3s}
+  details.warning[open] .warn-plus{transform:rotate(45deg)}
+  details.warning p{margin:0 0 1.05rem;padding-left:2.1rem;color:var(--muted);font-size:.84rem;line-height:1.55}
+  details.warning p b{color:var(--text)}
+
+  /* ---------- bento ---------- */
+  .bento{display:grid;grid-template-columns:repeat(12,1fr);gap:.75rem}
+  .bento-card{grid-column:span 6;position:relative;border:1px solid rgba(255,255,255,.075);border-radius:17px;padding:1.3rem;background:linear-gradient(160deg,rgba(255,255,255,.028),rgba(255,255,255,.006));overflow:hidden}
+  .bento-card.span-4{grid-column:span 4}
+  .bento-card.span-8{grid-column:span 8}
+  .bento-card.span-12{grid-column:span 12}
+  .bento-card h3{font-family:var(--font-display);font-weight:600;font-size:1.35rem;line-height:1.15;margin:.15rem 0 .6rem}
+  .bento-card p{margin:0;color:var(--muted);font-size:.82rem;line-height:1.55}
+  .bento-card p b{color:var(--text);font-weight:600}
+  .bento-kicker{font-family:var(--font-mono);font-size:.55rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold)}
+  .big-money{font-family:var(--font-display);font-weight:600;font-size:3rem;line-height:1;color:var(--gold-bright);margin:.35rem 0 .2rem}
+  .bento-card.gold{border-color:var(--line-strong);background:linear-gradient(135deg,rgba(201,164,92,.14),rgba(255,255,255,.01) 60%)}
+  .mini-chips{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.8rem}
+  .mini-chips span{font-family:var(--font-mono);font-size:.55rem;letter-spacing:.08em;text-transform:uppercase;border:1px solid rgba(255,255,255,.09);border-radius:999px;padding:.22rem .5rem;color:var(--muted)}
+  .mini-chips span.good{border-color:rgba(143,174,134,.28);color:#b9d6b2}
+  .mini-chips span.bad{border-color:rgba(180,71,58,.3);color:#d99b92}
+  .split-list{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:.8rem}
+  .split-list h4{margin:0 0 .4rem;font-family:var(--font-mono);font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+  .split-list ul{margin:0;padding:0;list-style:none}
+  .split-list li{font-size:.72rem;color:var(--muted);padding:.18rem 0;border-bottom:1px solid rgba(255,255,255,.045)}
+
+  /* ---------- cta ---------- */
+  .cta-panel{position:relative;overflow:hidden;border:1px solid var(--line-strong);border-radius:30px;padding:clamp(2rem,5vw,4rem) clamp(1.2rem,4vw,3rem);background:radial-gradient(900px 420px at 50% -12%,rgba(201,164,92,.2),transparent 66%),#0e120e;text-align:center}
+  .cta-panel::before{content:"";position:absolute;left:50%;top:-130px;width:430px;height:430px;margin-left:-215px;border:1px solid rgba(201,164,92,.16);border-radius:50%;pointer-events:none}
+  .cta-panel::after{content:"";position:absolute;left:50%;top:-80px;width:320px;height:320px;margin-left:-160px;border:1px dashed rgba(201,164,92,.13);border-radius:50%;pointer-events:none}
+  .cta-panel > *{position:relative;z-index:1}
+  .cta-panel h2{font-family:var(--font-display);font-weight:600;font-size:clamp(2.5rem,5.4vw,4.7rem);line-height:.95;margin:.55rem 0 .8rem}
+  .cta-panel .lead{margin:0 auto;max-width:56ch}
+  .cta-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.55rem;margin:2rem 0 1.3rem;text-align:left}
+  .cta-tile{border:1px solid var(--line);border-radius:14px;padding:.9rem 1rem;background:rgba(255,255,255,.025)}
+  .cta-tile b{display:block;font-family:var(--font-mono);font-size:.76rem;color:var(--gold-bright);line-height:1.2}
+  .cta-tile span{display:block;font-size:.68rem;color:var(--muted);margin-top:.2rem;line-height:1.35}
+  .cta-total{font-family:var(--font-mono);font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:1.4rem}
+  .cta-total b{color:var(--gold-bright);font-weight:500}
+  .copy-state{display:inline-block;margin-left:.6rem;font-family:var(--font-mono);font-size:.6rem;letter-spacing:.08em;color:var(--green);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+  .copy-state.is-visible{opacity:1;visibility:visible}
+  .cta-foot{margin-top:1.2rem;font-size:.74rem;color:var(--dim)}
+
+  /* ---------- footer ---------- */
+  footer{border-top:1px solid var(--line);padding:3rem 0 5rem;color:var(--muted);font-size:.78rem}
+  .footer-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:2rem;align-items:start}
+  .footer-brand{display:flex;align-items:flex-start;gap:.9rem}
+  .footer-brand svg{width:38px;height:38px;flex:0 0 auto}
+  .footer-brand strong{display:block;font-family:var(--font-mono);font-size:.72rem;letter-spacing:.16em;color:var(--text);text-transform:uppercase;margin-bottom:.35rem}
+  .footer-brand p{margin:0;max-width:52ch;line-height:1.55}
+  .footer-links{display:flex;flex-wrap:wrap;gap:.45rem 1.2rem;margin-bottom:1rem}
+  .footer-links a{font-size:.72rem;color:var(--muted);border-bottom:1px solid transparent;transition:color .25s,border-color .25s}
+  .footer-links a:hover{color:var(--gold-bright);border-bottom-color:var(--line-strong)}
+  .footer-meta{font-family:var(--font-mono);font-size:.56rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);line-height:1.7}
+  .to-top{position:fixed;right:1.2rem;bottom:1.2rem;z-index:45;width:44px;height:44px;border-radius:50%;border:1px solid var(--line-strong);background:rgba(8,10,9,.8);backdrop-filter:blur(10px);color:var(--gold-bright);display:grid;place-items:center;cursor:pointer;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(8px);transition:opacity .3s,transform .3s,visibility .3s}
+  .to-top.is-visible{opacity:1;visibility:visible;pointer-events:auto;transform:none}
+  .to-top svg{width:15px;height:15px}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:1100px){
+    .hero .container{grid-template-columns:1fr;gap:3rem}
+    .hero{padding-top:130px}
+    .hero-map-wrap{justify-self:center;width:min(100%,520px)}
+    .hero-lead{max-width:62ch}
+    .section-head{grid-template-columns:1fr;align-items:start;gap:1.2rem}
+    .verdict{grid-template-columns:1fr;gap:1.2rem}
+    .info-grid{grid-template-columns:repeat(2,1fr)}
+    .tier-grid{grid-template-columns:repeat(2,1fr)}
+    .tab-panel{grid-template-columns:1fr}
+    .bento-card.span-8,.bento-card.span-4{grid-column:span 6}
+    .bento-card.span-12{grid-column:span 12}
+    .cta-grid{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:900px){
+    .desktop-nav,.header-cta{display:none}
+    .menu-toggle{display:block;margin-left:auto}
+    .mech-grid,.notes{grid-template-columns:1fr}
+    .mech-card::after{display:none}
+    .tabs{grid-template-columns:1fr}
+    .tab{display:grid;grid-template-columns:auto 1fr;gap:.2rem 1rem;align-items:center;padding:.8rem 1rem}
+    .tab-num{grid-row:1/3}
+    .tab-name{font-size:1.3rem}
+    .tab small{font-size:.62rem}
+    .footer-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:640px){
+    .container{width:calc(100% - 1.8rem)}
+    .header-inner{width:calc(100% - 1.8rem);height:70px}
+    .hero{padding:112px 0 48px;min-height:auto}
+    .hero h1{font-size:clamp(3rem,15vw,4.4rem);margin-bottom:1.2rem}
+    .hero-kicker{gap:.5rem;margin-bottom:1rem}
+    .hero-stats{grid-template-columns:repeat(2,1fr);gap:.9rem}
+    .hero-actions{margin:1.6rem 0 1.8rem}
+    .hero-actions .btn{flex:1 1 auto}
+    .hero-map-wrap{width:100%}
+    .float-stat{display:none}
+    .hero-map{border-radius:20px}
+    .section-ghost{display:none}
+    .info-grid{grid-template-columns:1fr}
+    .tier-grid{grid-template-columns:1fr}
+    .checklist{grid-template-columns:1fr}
+    .proscons{grid-template-columns:1fr}
+    .step{grid-template-columns:42px 1fr;gap:.8rem}
+    .step-node{width:42px;height:42px;font-size:.72rem}
+    .timeline::before{left:20px}
+    .step-list{grid-template-columns:1fr}
+    .bento{grid-template-columns:1fr}
+    .bento-card,.bento-card.span-4,.bento-card.span-8,.bento-card.span-12{grid-column:span 1}
+    .split-list{grid-template-columns:1fr}
+    .cta-grid{grid-template-columns:1fr}
+    .cta-tile{display:block}
+    .cta-tile b{font-size:.8rem}
+    .cta-tile span{margin:.25rem 0 0;text-align:left}
+    .featured{grid-template-columns:1fr}
+    .filters{gap:.35rem}
+    .tier-count{width:100%;margin-left:0;margin-top:.2rem}
+    .footer-brand{flex-direction:column}
+    .section{padding:3.6rem 0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+    .reveal{opacity:1;transform:none}
+  }
+  @media print{
+    .site-header,.progress,.to-top,.mobile-menu,.ticker{display:none !important}
+    .reveal{opacity:1 !important;transform:none !important}
+    body{background:#fff;color:#111}
+  }
+</style>
+</head>
+<body>
+<div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a class="brand" href="#top" aria-label="Солярная Ауксилия 3.0 — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="13" fill="none" stroke="#c9a45c" stroke-width="1.5"/>
+        <circle cx="32" cy="32" r="23" fill="none" stroke="rgba(201,164,92,.34)" stroke-width="1" stroke-dasharray="2 4"/>
+        <g stroke="#c9a45c" stroke-width="1.4">
+          <path d="M32 5v9M32 50v9M5 32h9M50 32h9M13 13l6 6M45 45l6 6M51 13l-6 6M19 45l-6 6"/>
+        </g>
+        <circle cx="32" cy="32" r="3" fill="#ecd49a"/>
+      </svg>
+      <span class="brand-text">Auxilia<small>3.0 / Liber Auxilia</small></span>
+    </a>
+    <nav class="desktop-nav" aria-label="Основная навигация">
+      <a href="#army" data-nav="army">Армия</a>
+      <a href="#mechanics" data-nav="mechanics">Механика</a>
+      <a href="#tiers" data-nav="tiers">Тир-лист</a>
+      <a href="#builds" data-nav="builds">Сборки</a>
+      <a href="#plan" data-nav="plan">План</a>
+      <a href="#tips" data-nav="tips">Советы</a>
+    </nav>
+    <a class="btn btn-primary btn-small header-cta" href="#start">Старт</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#army">Армия</a>
+  <a href="#mechanics">Механика</a>
+  <a href="#tiers">Тир-лист</a>
+  <a href="#builds">Сборки</a>
+  <a href="#plan">План</a>
+  <a href="#tips">Советы</a>
+  <a href="#start">Старт</a>
+  <span class="mm-note">Solar Auxilia / 3.0</span>
+</div>
+
+<main id="top">
+
+  <!-- hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-copy">
+        <div class="hero-kicker reveal">
+          <span class="kicker">The Horus Heresy · Age of Darkness</span>
+          <span class="edition">3-я редакция</span>
+        </div>
+        <h1 class="reveal" style="--d:60ms">
+          <span class="solid">Солярная</span>
+          <span class="outline">Ауксилия</span>
+        </h1>
+        <p class="hero-lead reveal" style="--d:120ms">
+          Смертные — не значит слабые. Разбираем <strong>Liber Auxilia</strong>: какие юниты реально работают в 3.0, как собрать армию без лишних покупок и с чего начать, если хочется играть, а не только красить.
+        </p>
+        <div class="hero-actions reveal" style="--d:180ms">
+          <a class="btn btn-primary" href="#tiers">
+            Смотреть тир-лист
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#plan">План покупок</a>
+        </div>
+        <div class="hero-stats reveal" style="--d:240ms">
+          <div class="stat"><b>S10</b><span>артиллерия на месте</span></div>
+          <div class="stat"><b>22</b><span>места в «Дракошане»</span></div>
+          <div class="stat"><b>+1</b><span>реакция от Легата</span></div>
+          <div class="stat"><b>20</b><span>велетариев в отряде</span></div>
+        </div>
+        <p class="hero-note reveal" style="--d:300ms">По обзорам Goonhammer, 1d6chan и Tabletop Battles · 2025–2026</p>
+      </div>
+
+      <div class="hero-map-wrap reveal" style="--d:160ms" aria-hidden="true">
+        <div class="hero-map">
+          <svg viewBox="0 0 600 600" role="img" aria-label="Тактическая схема: линия пехоты, велетарии и артиллерия">
+            <defs>
+              <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(201,164,92,.10)" stroke-width="1"/>
+              </pattern>
+              <pattern id="gridFine" width="8" height="8" patternUnits="userSpaceOnUse">
+                <path d="M 8 0 L 0 0 0 8" fill="none" stroke="rgba(201,164,92,.035)" stroke-width=".55"/>
+              </pattern>
+              <radialGradient id="mapBg" cx="50%" cy="45%" r="72%">
+                <stop offset="0" stop-color="#182018"/>
+                <stop offset="1" stop-color="#070a08"/>
+              </radialGradient>
+              <linearGradient id="scanGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="rgba(201,164,92,0)"/>
+                <stop offset=".5" stop-color="rgba(201,164,92,.2)"/>
+                <stop offset="1" stop-color="rgba(201,164,92,0)"/>
+              </linearGradient>
+            </defs>
+            <rect width="600" height="600" fill="url(#mapBg)"/>
+            <rect width="600" height="600" fill="url(#gridFine)"/>
+            <rect width="600" height="600" fill="url(#grid)"/>
+            <g fill="none" stroke="rgba(143,174,134,.13)" stroke-width="1">
+              <path d="M-20 470 C 90 430 150 500 250 470 S 420 390 620 440"/>
+              <path d="M-20 500 C 100 460 160 530 260 500 S 430 420 620 470"/>
+              <path d="M-20 440 C 80 400 140 470 240 440 S 410 360 620 410"/>
+            </g>
+            <g fill="none" stroke="rgba(180,71,58,.32)" stroke-dasharray="4 6">
+              <circle cx="430" cy="180" r="110"/>
+              <circle cx="430" cy="180" r="160" opacity=".5"/>
+            </g>
+            <path d="M150 430 C 200 380 235 345 275 315" fill="none" stroke="rgba(201,164,92,.5)" stroke-width="1.5" stroke-dasharray="3 7"/>
+            <g transform="translate(150 430)">
+              <circle r="34" fill="rgba(143,174,134,.07)" stroke="rgba(143,174,134,.36)"/>
+              <path d="M-12 10 L0 -14 L12 10 Z" fill="none" stroke="#8fae86" stroke-width="1.5"/>
+              <circle r="4" fill="#8fae86"/>
+              <text x="0" y="58" text-anchor="middle" fill="#8fae86" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="2">LINE / 20</text>
+            </g>
+            <g transform="translate(275 315)">
+              <circle r="30" fill="rgba(201,164,92,.08)" stroke="rgba(201,164,92,.5)"/>
+              <path d="M-14 12 L14 0 L-14 -12 L-7 0 Z" fill="#c9a45c"/>
+              <text x="0" y="52" text-anchor="middle" fill="#c9a45c" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="2">VANGUARD (3)</text>
+            </g>
+            <g transform="translate(430 180)">
+              <circle r="38" fill="rgba(180,71,58,.1)" stroke="rgba(180,71,58,.5)"/>
+              <path d="M-18 0 H18 M0 -18 V18" stroke="#b4473a" stroke-width="1.2"/>
+              <circle r="12" fill="none" stroke="#b4473a" stroke-width="1.5"/>
+              <text x="0" y="64" text-anchor="middle" fill="#b4473a" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="2">S10 / BARRAGE</text>
+            </g>
+            <g font-family="JetBrains Mono, monospace" fill="rgba(167,162,147,.62)" font-size="9" letter-spacing="2">
+              <text x="24" y="34">SECTOR 07 / SOLAR</text>
+              <text x="24" y="50" fill="rgba(201,164,92,.72)">TACTICAL OVERVIEW</text>
+              <text x="576" y="34" text-anchor="end">GRID 600</text>
+              <text x="576" y="50" text-anchor="end">+1 RP</text>
+              <text x="24" y="576">AUXILIA / 3.0</text>
+              <text x="576" y="576" text-anchor="end">LIVE MAP</text>
+            </g>
+            <rect class="scan" x="0" y="-90" width="600" height="90" fill="url(#scanGrad)"/>
+          </svg>
+          <span class="hud-corner tl"></span><span class="hud-corner tr"></span><span class="hud-corner bl"></span><span class="hud-corner br"></span>
+        </div>
+        <div class="float-stat stat-1"><b>S10</b><span>артиллерия</span></div>
+        <div class="float-stat stat-2"><b>22</b><span>места</span></div>
+        <div class="float-stat stat-3"><b>Line 2</b><span>с командником</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ticker -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>Lasrifle Section</span><span>Veletaris Storm</span><span>Dracosan</span><span>Leman Russ</span><span>Rapier Laser Destroyer</span><span>Basilisk</span><span>Medusa</span><span>Charonite Ogryns</span><span>Aethon Sentinel</span><span>Stormhammer</span><span>Legatine Command</span><span>Line Command</span>
+      <span>Lasrifle Section</span><span>Veletaris Storm</span><span>Dracosan</span><span>Leman Russ</span><span>Rapier Laser Destroyer</span><span>Basilisk</span><span>Medusa</span><span>Charonite Ogryns</span><span>Aethon Sentinel</span><span>Stormhammer</span><span>Legatine Command</span><span>Line Command</span>
+    </div>
+  </div>
+
+  <!-- army -->
+  <section class="section" id="army">
+    <span class="section-ghost" aria-hidden="true">01</span>
+    <div class="container">
+      <div class="section-head">
+        <div class="reveal">
+          <span class="kicker">01 / Организация</span>
+          <h2>Смертные, которые играют от задач</h2>
+        </div>
+        <p class="lead reveal" style="--d:80ms">
+          В 3.0 Solar Auxilia — не «толпа с лазганами», а армия связок: <strong>командник открывает терцию, терция получает бафф, бафф превращает 4+ в реальную силу</strong>. Без этой цепочки даже хорошие юниты играют вполсилы.
+        </p>
+      </div>
+
+      <div class="verdict reveal">
+        <blockquote>«<em>Line</em> держит. <em>Vanguard</em> вычищает. <em>Артиллерия</em> решает.»</blockquote>
+        <div class="verdict-side">
+          <p>Три роли, которые нужно закрыть в любом ростере. Если хотя бы одной нет — армия либо не держит точки, либо не может снять врага с них, либо умирает от первого же танка.</p>
+          <div class="tags">
+            <span class="tag"><i></i>Line — скоринг</span>
+            <span class="tag"><i></i>Vanguard — убийство</span>
+            <span class="tag"><i></i>Support — огонь</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-grid">
+        <article class="info-card reveal">
+          <svg class="info-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 3l11 5v8c0 6.5-4.6 11-11 13C9.6 27 5 22.5 5 16V8l11-5z" stroke="currentColor" stroke-width="1.3"/><path d="M11 16l3.5 3.5L21 12" stroke="currentColor" stroke-width="1.3"/></svg>
+          <h3>Чем сильна</h3>
+          <p>Объём огня, дешёвая пехота, артиллерия S10, крепкие Russ и «Дракошаны», лучшие командные ауры в игре.</p>
+        </article>
+        <article class="info-card reveal" style="--d:60ms">
+          <svg class="info-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 4v24M4 16h24" stroke="currentColor" stroke-width="1.2"/><circle cx="16" cy="16" r="10" stroke="currentColor" stroke-width="1.2"/></svg>
+          <h3>Чем платит</h3>
+          <p>T3 и 4+: бласты и AP4 выкашивают пачки. Командники хрупкие, а обмен очками с морпехами почти всегда не в твою пользу.</p>
+        </article>
+        <article class="info-card reveal" style="--d:120ms">
+          <svg class="info-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M4 26h24M7 26V14l9-8 9 8v12" stroke="currentColor" stroke-width="1.3"/><path d="M13 26v-7h6v7" stroke="currentColor" stroke-width="1.3"/></svg>
+          <h3>Как выигрывает</h3>
+          <p>Держит точки Line-юнитами, вычищает Vanguard-юнитами, наказывает за ошибки артиллерией и реакциями.</p>
+        </article>
+        <article class="info-card reveal" style="--d:180ms">
+          <svg class="info-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 16h22M16 5v22" stroke="currentColor" stroke-width="1.2"/><path d="M9 9l14 14M23 9L9 23" stroke="currentColor" stroke-width="1.2"/></svg>
+          <h3>Что покупать</h3>
+          <p>Связки «командник + терция + транспорт», а не отдельные красивые модели. Сначала ядро, потом вкус.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- mechanics -->
+  <section class="section section-alt" id="mechanics">
+    <span class="section-ghost" aria-hidden="true">02</span>
+    <div class="container">
+      <div class="section-head">
+        <div class="reveal">
+          <span class="kicker">02 / Командная цепочка</span>
+          <h2>Почему нельзя купить просто велетариев</h2>
+        </div>
+        <p class="lead reveal" style="--d:80ms">
+          Терция — это не отряд, а <strong>детачмент</strong>. Он открывается командной секцией и даёт юнитам трейт, на который реагируют ауры. Вне терции тот же танк или отряд не получает ничего.
+        </p>
+      </div>
+
+      <div class="mech-grid">
+        <article class="mech-card reveal">
+          <span class="mech-num">01 / КОМАНДНИК</span>
+          <h3>Открывает дверь</h3>
+          <p>Line, Veletaris, Armoured, Artillery, Hermes. Каждый открывает свой детачмент и даёт ауру в 18". Специалист можно взять вместо стандартного детачмента, если терция не нужна.</p>
+        </article>
+        <article class="mech-card reveal" style="--d:70ms">
+          <span class="mech-num">02 / ТЕРЦИЯ</span>
+          <h3>Даёт трейт</h3>
+          <p>2–3 юнита с трейтом терции. Line Command баффает Infantry Tercio, Armoured Command чинит Armour Tercio, Artillery Command уменьшает scatter.</p>
+        </article>
+        <article class="mech-card reveal" style="--d:140ms">
+          <span class="mech-num">03 / БАФФ</span>
+          <h3>Делает армию</h3>
+          <p>Line +1, 5+++ против volley/reaction, auto-repair 4+, Firestorm, scatter −BS. Это и есть разница между «людьми» и «армией».</p>
+        </article>
+      </div>
+
+      <div class="notes">
+        <div class="note reveal"><b>01</b><p>Все Lasrifle Sections уже имеют Infantry Tercio — Line Command баффает их даже вне Infantry Tercio.</p></div>
+        <div class="note reveal" style="--d:60ms"><b>02</b><p>Одинаковые танки могут быть с баффом и без: трейт даёт только детачмент, а не сама модель.</p></div>
+        <div class="note reveal" style="--d:120ms"><b>03</b><p>Специалист-командник можно взять ради стандартного детачмента, если терция не нужна.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- tiers -->
+  <section class="section" id="tiers">
+    <span class="section-ghost" aria-hidden="true">03</span>
+    <div class="container">
+      <div class="section-head">
+        <div class="reveal">
+          <span class="kicker">03 / Покупки</span>
+          <h2>Тир-лист: что покупать в первую очередь</h2>
+        </div>
+        <p class="lead reveal" style="--d:80ms">
+          <strong>S</strong> — почти всегда. <strong>A</strong> — сильный выбор под свою доктрину. <strong>B</strong> — под идею и коллекцию. <strong>C</strong> — не сейчас. Цены — официальные US, очки — ориентировочные.
+        </p>
+      </div>
+
+      <div class="featured reveal">
+        <div>
+          <span class="featured-tag">Лучшая покупка</span>
+          <h3>Combat Force</h3>
+          <p>28 миниатюр: 20 лаСВинтовок, 5 командников, 2 Hermes и Leman Russ. Две коробки закрывают костяк на 1000–1500 очков: из них собираются Легат, Line Command, 40 пехотинцев, 4 шагохода и 2 танка.</p>
+        </div>
+        <div class="price-box">
+          <div class="price-row"><span>20× Lasrifle</span><span>$84</span></div>
+          <div class="price-row"><span>Tactical Command</span><span>$35</span></div>
+          <div class="price-row"><span>2× Hermes</span><span>$72</span></div>
+          <div class="price-row"><span>Leman Russ</span><span>$65</span></div>
+          <div class="price-row total"><span>По отдельности</span><span>≈ $256</span></div>
+          <div class="price-row box"><span>Combat Force</span><span>$170</span></div>
+          <div class="save-line">Экономия ≈ $86 · −34%</div>
+        </div>
+      </div>
+
+      <div class="filters" role="group" aria-label="Фильтр тир-листа">
+        <button class="filter-btn is-active" data-filter="all" aria-pressed="true">Все</button>
+        <button class="filter-btn" data-filter="s" aria-pressed="false">S</button>
+        <button class="filter-btn" data-filter="a" aria-pressed="false">A</button>
+        <button class="filter-btn" data-filter="b" aria-pressed="false">B</button>
+        <button class="filter-btn" data-filter="c" aria-pressed="false">C</button>
+        <span class="tier-count" id="tierCount">24 позиции</span>
+      </div>
+
+      <div class="tier-grid" id="tierGrid">
+        <article class="card tier-card" data-tier="s">
+          <div class="tier-top"><span class="tier-badge">S</span><div><h3>Legatine Command Section</h3><p class="role">High Command · Core</p></div></div>
+          <p class="card-text">Единственный High Command, который хочется брать почти всегда: <b>+1 реакция в ход</b>, Line 2, отряд 3+/5++ и легат с Paragon Blade или Thunder Hammer. Держи в тылу, но в 18" от войск.</p>
+          <div class="card-meta"><span><b>1</b> отряд</span><span><b>125</b> pts</span><span><b>$35</b></span></div>
+        </article>
+        <article class="card tier-card" data-tier="s">
+          <div class="tier-top"><span class="tier-badge">S</span><div><h3>Tactical / Line Command</h3><p class="role">Command · Core</p></div></div>
+          <p class="card-text">Tactical даёт <b>Officer of the Line (2)</b> и открывает два стандартных детачмента; Line даёт <b>+1 Line</b> всем Infantry Tercio в 18". Бери 2–3: это одновременно бафф и разблокировка.</p>
+          <div class="card-meta"><span><b>2–3</b></span><span><b>~100</b> pts</span><span><b>$35</b></span></div>
+        </article>
+        <article class="card tier-card" data-tier="s">
+          <div class="tier-top"><span class="tier-badge">S</span><div><h3>Lasrifle Section</h3><p class="role">Troops · Line</p></div></div>
+          <p class="card-text">20 рыл за 90 очков, Line 1, 30" и два выстрела на месте. <b>Blast chargers +1 ppm</b> превращают их в угрозу для MEQ. Это не «мясо», это скаринг-юнит.</p>
+          <div class="card-meta"><span><b>40–60</b> моделей</span><span><b>90 / 20</b></span><span><b>$84 / 20</b></span></div>
+        </article>
+        <article class="card tier-card" data-tier="s">
+          <div class="tier-top"><span class="tier-badge">S</span><div><h3>Veletaris Storm Section</h3><p class="role">Elites · Vanguard</p></div></div>
+          <p class="card-text">20 рыл с volkite (2 выстрела S5, Deflagrate) или топорами (S5 AP3 Breaching 5+). <b>Vanguard 3</b> — очки за убийство, а не за удержание. Лучший юнит для зачистки точек.</p>
+          <div class="card-meta"><span><b>20–40</b></span><span><b>170 / 20</b></span><span><b>$62 / 10</b></span></div>
+        </article>
+        <article class="card tier-card" data-tier="s">
+          <div class="tier-top"><span class="tier-badge">S</span><div><h3>Dracosan</h3><p class="role">Heavy Transport · Core</p></div></div>
+          <p class="card-text">22 места, AV13/13/11, демолишер и flare shield. Один из лучших транспортов игры; в Solar-доктрине велетарии выходят и чарджат <b>без disordered charge</b>.</p>
+          <div class="card-meta"><span><b>2</b></span><span><b>~150–165</b> pts</span><span><b>$100</b></span></div>
+        </article>
+        <article class="card tier-card" data-tier="s">
+          <div class="tier-top"><span class="tier-badge">S</span><div><h3>Leman Russ Strike / Assault</h3><p class="role">Armour · Core</p></div></div>
+          <p class="card-text">AV14/13, 6 HP. Battle cannon — AP3 D2 на месте, Vanquisher — S10 D3, twin lascannon — самый дешёвый надёжный анти-танк. <b>Все башни играбельны.</b></p>
+          <div class="card-meta"><span><b>2–4</b></span><span><b>140</b> pts</span><span><b>$65</b></span></div>
+        </article>
+        <article class="card tier-card" data-tier="s">
+          <div class="tier-top"><span class="tier-badge">S</span><div><h3>Rapier Direct Fire</h3><p class="role">Support · Anti-tank</p></div></div>
+          <p class="card-text">Laser destroyer S10 AP2 D2 за смешные очки; T6 против стрельбы. Твой ответ на дредноуты, «Спартаны» и AV14. <b>Бери 2–4 ствола.</b></p>
+          <div class="card-meta"><span><b>2–4</b> ствола</span><span><b>~50–55 / ствол</b></span><span><b>$76 / 2</b></span></div>
+        </article>
+        <article class="card tier-card" data-tier="s">
+          <div class="tier-top"><span class="tier-badge">S</span><div><h3>Basilisk / Medusa</h3><p class="role">Support · Artillery</p></div></div>
+          <p class="card-text">S10 при стоянии, большой бласт, barrage. Basilisk — 240" и Pinning 1; Medusa — 36", Breaching 5+ и Pinning 2. <b>Fire Support</b> позволяет стрелять ими в чужой ход.</p>
+          <div class="card-meta"><span><b>1–3</b></span><span><b>120 / 140</b> pts</span><span><b>$72</b></span></div>
+        </article>
+
+        <article class="card tier-card" data-tier="a">
+          <div class="tier-top"><span class="tier-badge">A</span><div><h3>Veletaris Command Section</h3><p class="role">Command · Veletaris</p></div></div>
+          <p class="card-text"><b>Hold the Line</b> даёт 5+++ против volley и reaction, открывает Veletaris Tercio. Без него велетарии — просто хорошие парни в 4+.</p>
+          <div class="card-meta"><span><b>1</b></span><span><b>—</b></span><span><b>конверсия</b></span></div>
+        </article>
+        <article class="card tier-card" data-tier="a">
+          <div class="tier-top"><span class="tier-badge">A</span><div><h3>Armoured Command Section</h3><p class="role">Command · Armour</p></div></div>
+          <p class="card-text">BS4 Russ с <b>auto-repair 4+ в 18"</b>. Открывает Armour Tercio. Лучший командир для танковой роты; вооружай Vanquisher или battle cannon.</p>
+          <div class="card-meta"><span><b>1–2</b></span><span><b>150+</b> pts</span><span><b>из Russ</b></span></div>
+        </article>
+        <article class="card tier-card" data-tier="a">
+          <div class="tier-top"><span class="tier-badge">A</span><div><h3>Artillery Command Section</h3><p class="role">Command · Artillery</p></div></div>
+          <p class="card-text">Снижает scatter артиллерии на BS. Обязателен, если берёшь 2+ «Василиска»/«Медузы»: без него большие бласты слишком часто мажут.</p>
+          <div class="card-meta"><span><b>1</b></span><span><b>—</b></span><span><b>конверсия</b></span></div>
+        </article>
+        <article class="card tier-card" data-tier="a">
+          <div class="tier-top"><span class="tier-badge">A</span><div><h3>Hermes Light Sentinels</h3><p class="role">Recon · Cavalry</p></div></div>
+          <p class="card-text">Два в коробке, быстрые, multi-laser с <b>Suppressive 1</b> или grenade launcher со Stun. В Recon-доктрине ещё и скоринг — не спи на них.</p>
+          <div class="card-meta"><span><b>4–6</b></span><span><b>~40 / модель</b></span><span><b>$72 / 2</b></span></div>
+        </article>
+        <article class="card tier-card" data-tier="a">
+          <div class="tier-top"><span class="tier-badge">A</span><div><h3>Aethon Heavy Sentinel</h3><p class="role">War Engine · Walker</p></div></div>
+          <p class="card-text">Живучий шагоход, melta lance D4 или autocannon/lascannon; 1–3 в эскадроне. BS3 и «оружие ощущается слабоватым», но как засада на фланге — хорош.</p>
+          <div class="card-meta"><span><b>1–3</b></span><span><b>~60–80</b> pts</span><span><b>$62</b></span></div>
+        </article>
+        <article class="card tier-card" data-tier="a">
+          <div class="tier-top"><span class="tier-badge">A</span><div><h3>Charonite Ogryns</h3><p class="role">Heavy Assault · Melee</p></div></div>
+          <p class="card-text">T5 W4 4+/5+++, Ld12 Cl10. Клешни S7 AP3 D2 Breaching 5+; crushers — анти-танк. Медленные, без транспорта, поэтому <b>контр-чардж</b>, а не наступление.</p>
+          <div class="card-meta"><span><b>3–6</b></span><span><b>~40 / модель</b></span><span><b>$76 / 4</b></span></div>
+        </article>
+        <article class="card tier-card" data-tier="a">
+          <div class="tier-top"><span class="tier-badge">A</span><div><h3>Malcador</h3><p class="role">Armour · Heavy Tank</p></div></div>
+          <p class="card-text">7 HP, <b>Independent Fire</b>, flare shield. Слот-эффективнее Russ: две пушки в одном слоте. Любит стоять и стрелять — не гони его вперёд.</p>
+          <div class="card-meta"><span><b>1–2</b></span><span><b>~220–265</b> pts</span><span><b>пластик</b></span></div>
+        </article>
+        <article class="card tier-card" data-tier="a">
+          <div class="tier-top"><span class="tier-badge">A</span><div><h3>Rapier Fire Support</h3><p class="role">Support · Mole Mortar</p></div></div>
+          <p class="card-text">Mole mortar: 36", S7 AP3 D2, Barrage 0, Pinning 1, <b>Subterranean</b> — игнорирует LOS и бьёт в борт. Против пехоты и лёгких машин.</p>
+          <div class="card-meta"><span><b>2</b></span><span><b>~50 / ствол</b></span><span><b>$76 / 2</b></span></div>
+        </article>
+        <article class="card tier-card" data-tier="a">
+          <div class="tier-top"><span class="tier-badge">A</span><div><h3>Dracosan Command Tank</h3><p class="role">High Command · Tank</p></div></div>
+          <p class="card-text">200 pts, BS4, 9 HP, flare shield, <b>Tank Commander (2)</b>, Command Vehicle (9), +1 реакция. Для танковой армии — лучше Легата в окопе.</p>
+          <div class="card-meta"><span><b>1</b></span><span><b>200</b> pts</span><span><b>из Dracosan</b></span></div>
+        </article>
+        <article class="card tier-card" data-tier="a">
+          <div class="tier-top"><span class="tier-badge">A</span><div><h3>Stormhammer</h3><p class="role">Lord of War · Superheavy</p></div></div>
+          <p class="card-text">500 pts, AP3 D3, Stun 2, куча multi-laser. Лучший MEQ-убийца; на 3000 почти всегда есть место. На 1500 — нет.</p>
+          <div class="card-meta"><span><b>1</b></span><span><b>500</b> pts</span><span><b>смола</b></span></div>
+        </article>
+
+        <article class="card tier-card" data-tier="b">
+          <div class="tier-top"><span class="tier-badge">B</span><div><h3>Veletaris Vanguard</h3><p class="role">Elites · Heavy Flamers</p></div></div>
+          <p class="card-text">Тяжёлые огнемёты с Implacable Advance. Хороши против толп и демонов, но короткая дистанция и смола $91 за 10 моделей.</p>
+          <div class="card-meta"><span><b>0–1</b></span><span><b>100 / 10</b> pts</span><span><b>$91</b></span></div>
+        </article>
+        <article class="card tier-card" data-tier="b">
+          <div class="tier-top"><span class="tier-badge">B</span><div><h3>Arvus Lighter</h3><p class="role">Transport · Flyer</p></div></div>
+          <p class="card-text">12 мест, 75 pts, flare launchers. Бумажный, но удобно забрасывать командник или лаСВинтовки на точку во второй волне.</p>
+          <div class="card-meta"><span><b>1–2</b></span><span><b>75</b> pts</span><span><b>$84</b></span></div>
+        </article>
+        <article class="card tier-card" data-tier="b">
+          <div class="tier-top"><span class="tier-badge">B</span><div><h3>Valdor / Infernus</h3><p class="role">Armour · Niche</p></div></div>
+          <p class="card-text">Valdor — мощная пушка на 36" с центровым креплением; Infernus — hellstorm, который взрывается на 3+. Обе — «купи модель, если нравится».</p>
+          <div class="card-meta"><span><b>0–1</b></span><span><b>нишево</b></span><span><b>пластик</b></span></div>
+        </article>
+        <article class="card tier-card" data-tier="b">
+          <div class="tier-top"><span class="tier-badge">B</span><div><h3>Lightning / Thunderbolt</h3><p class="role">Fast Attack · Air</p></div></div>
+          <p class="card-text">BS3 означает снапшоты. Lightning — анти-авиация с Interceptor, Thunderbolt — страйфинг. Не ядро армии, а точечный инструмент.</p>
+          <div class="card-meta"><span><b>0–1</b></span><span><b>не ядро</b></span><span><b>—</b></span></div>
+        </article>
+        <article class="card tier-card" data-tier="b">
+          <div class="tier-top"><span class="tier-badge">B</span><div><h3>Legacies</h3><p class="role">Expanded · Old models</p></div></div>
+          <p class="card-text">Aurox, Tarantula, Cyclops, Medicae, Jovan, Companions, Legate Marshal, Thunderer, Destroyer, Minotaur, Macharius, Baneblade. Легальны как Expanded; покупай под идею, а не «на всякий случай».</p>
+          <div class="card-meta"><span><b>0–1</b></span><span><b>варьируется</b></span><span><b>смола</b></span></div>
+        </article>
+
+        <article class="card tier-card" data-tier="c">
+          <div class="tier-top"><span class="tier-badge">C</span><div><h3>Не сейчас</h3><p class="role">Anti-list · Start</p></div></div>
+          <p class="card-text">60+ лаСВинтовок сразу; 6 Aethon; 2+ superheavy; смоляные Legacies без плана. Сначала собери 1500–2000, покрась и поиграй — потом докупай «хотелки».</p>
+          <div class="card-meta"><span><b>—</b></span><span><b>не сейчас</b></span><span><b>—</b></span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- builds -->
+  <section class="section section-alt" id="builds">
+    <span class="section-ghost" aria-hidden="true">04</span>
+    <div class="container">
+      <div class="section-head">
+        <div class="reveal">
+          <span class="kicker">04 / Архетипы</span>
+          <h2>Три армии, которые действительно собираются</h2>
+        </div>
+        <p class="lead reveal" style="--d:80ms">
+          Выбери доктрину до покупок: она определяет, какие командники и терции тебе нужны. Все три играют по-разному, но собираются из одного пластикового ядра.
+        </p>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Архетипы армии">
+        <button class="tab is-active" id="tab-ultima" role="tab" aria-selected="true" aria-controls="panel-ultima" tabindex="0">
+          <span class="tab-num">01 / ULTIMA</span>
+          <span class="tab-name">Пехота</span>
+          <small>Line, лаСВинтовки, артиллерия</small>
+        </button>
+        <button class="tab" id="tab-solar" role="tab" aria-selected="false" aria-controls="panel-solar" tabindex="-1">
+          <span class="tab-num">02 / SOLAR</span>
+          <span class="tab-name">Велетарии</span>
+          <small>20-ки, «Дракошаны», топоры</small>
+        </button>
+        <button class="tab" id="tab-mech" role="tab" aria-selected="false" aria-controls="panel-mech" tabindex="-1">
+          <span class="tab-num">03 / MECHANISED</span>
+          <span class="tab-name">Танки</span>
+          <small>Russ, Malcador, auto-repair</small>
+        </button>
+      </div>
+
+      <div class="tab-panel is-active" id="panel-ultima" role="tabpanel" aria-labelledby="tab-ultima" tabindex="0">
+        <div class="build-main">
+          <p class="build-lead">Пехотная линия. Самый дешёвый и прощающий старт: много Line, много выстрелов, артиллерия делает тяжёлую работу.</p>
+          <h3>Купить</h3>
+          <ul class="checklist">
+            <li>Legatine Command</li>
+            <li>2× Line Command</li>
+            <li>3×20 Lasrifle</li>
+            <li>2× Dracosan</li>
+            <li>2× Rapier Direct</li>
+            <li>1–2 Basilisk/Medusa</li>
+          </ul>
+          <div class="proscons">
+            <div class="pc"><h4>Плюсы</h4><ul><li>дешёвый старт</li><li>много очков за деньги</li><li>легко играть от задач</li></ul></div>
+            <div class="pc bad"><h4>Минусы</h4><ul><li>долго красить</li><li>командники — цель</li><li>мало мобильности</li></ul></div>
+          </div>
+        </div>
+        <aside class="doctrine">
+          <span class="kicker">Доктрина</span>
+          <h3>Ultima Pattern</h3>
+          <p class="rule"><b>Coordinated Manoeuvres:</b> одна Lasrifle Section в фазу реагирует на 1 RP дешевле; 2 Infantry Tercio за каждый Line Command.</p>
+          <div class="comp">
+            <div class="comp-row"><span>Пехота</span><span>70%</span></div><div class="comp-bar"><span style="--w:70%"></span></div>
+            <div class="comp-row"><span>Танки</span><span>15%</span></div><div class="comp-bar"><span style="--w:15%"></span></div>
+            <div class="comp-row"><span>Артиллерия</span><span>15%</span></div><div class="comp-bar"><span style="--w:15%"></span></div>
+          </div>
+          <div class="doctrine-stats"><div><b>1200+</b><span>pts</span></div><div><b>~$850</b><span>старт</span></div><div><b>70%</b><span>пехота</span></div></div>
+        </aside>
+      </div>
+
+      <div class="tab-panel" id="panel-solar" role="tabpanel" aria-labelledby="tab-solar" tabindex="0" hidden>
+        <div class="build-main">
+          <p class="build-lead">Велетарии в «Дракошанах». Агрессивная армия на 20-ках с volkite/топорами, которая вычищает точки и чарджит из транспорта.</p>
+          <h3>Купить</h3>
+          <ul class="checklist">
+            <li>Legatine Command</li>
+            <li>Veletaris Command</li>
+            <li>4× Veletaris Storm</li>
+            <li>2–4 Dracosan</li>
+            <li>2× Rapier Direct</li>
+            <li>1–2 Basilisk/Medusa</li>
+          </ul>
+          <div class="proscons">
+            <div class="pc"><h4>Плюсы</h4><ul><li>очень тематично</li><li>сильный скоринг</li><li>давит на точки</li></ul></div>
+            <div class="pc bad"><h4>Минусы</h4><ul><li>дорого</li><li>транспорты — цель</li><li>мало дальнего огня</li></ul></div>
+          </div>
+        </div>
+        <aside class="doctrine">
+          <span class="kicker">Доктрина</span>
+          <h3>Solar Pattern</h3>
+          <p class="rule"><b>Shock Assault:</b> велетарии не получают disordered charge, выходя из «Дракошана»; 2 Veletaris Tercio за каждый Veletaris Command.</p>
+          <div class="comp">
+            <div class="comp-row"><span>Пехота</span><span>60%</span></div><div class="comp-bar"><span style="--w:60%"></span></div>
+            <div class="comp-row"><span>Транспорты</span><span>25%</span></div><div class="comp-bar"><span style="--w:25%"></span></div>
+            <div class="comp-row"><span>Артиллерия</span><span>15%</span></div><div class="comp-bar"><span style="--w:15%"></span></div>
+          </div>
+          <div class="doctrine-stats"><div><b>1500+</b><span>pts</span></div><div><b>~$800</b><span>старт</span></div><div><b>60%</b><span>пехота</span></div></div>
+        </aside>
+      </div>
+
+      <div class="tab-panel" id="panel-mech" role="tabpanel" aria-labelledby="tab-mech" tabindex="0" hidden>
+        <div class="build-main">
+          <p class="build-lead">Танковая рота. Меньше моделей, больше HP: Russ и Malcador под auto-repair, артиллерия и пехота на сдачу.</p>
+          <h3>Купить</h3>
+          <ul class="checklist">
+            <li>Legatine или Dracosan Command</li>
+            <li>2× Armoured Command</li>
+            <li>4–6 Leman Russ</li>
+            <li>1× Malcador</li>
+            <li>1× Dracosan</li>
+            <li>1–2 Rapier/Artillery</li>
+          </ul>
+          <div class="proscons">
+            <div class="pc"><h4>Плюсы</h4><ul><li>мало моделей</li><li>много HP</li><li>простая игра</li></ul></div>
+            <div class="pc bad"><h4>Минусы</h4><ul><li>дорого</li><li>мало задач</li><li>боится мельт и ближнего боя</li></ul></div>
+          </div>
+        </div>
+        <aside class="doctrine">
+          <span class="kicker">Доктрина</span>
+          <h3>Mechanised Pattern</h3>
+          <p class="rule"><b>Rolling Advance:</b> танки, проехавшие ≤4" и не Rush, считаются стоящими для Heavy; 2 Armour Tercio за каждый Armoured Command.</p>
+          <div class="comp">
+            <div class="comp-row"><span>Танки</span><span>70%</span></div><div class="comp-bar"><span style="--w:70%"></span></div>
+            <div class="comp-row"><span>Пехота</span><span>15%</span></div><div class="comp-bar"><span style="--w:15%"></span></div>
+            <div class="comp-row"><span>Артиллерия</span><span>15%</span></div><div class="comp-bar"><span style="--w:15%"></span></div>
+          </div>
+          <div class="doctrine-stats"><div><b>1500+</b><span>pts</span></div><div><b>~$750</b><span>старт</span></div><div><b>70%</b><span>танки</span></div></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- plan -->
+  <section class="section" id="plan">
+    <span class="section-ghost" aria-hidden="true">05</span>
+    <div class="container">
+      <div class="section-head">
+        <div class="reveal">
+          <span class="kicker">05 / Дорожная карта</span>
+          <h2>План покупок: от 1000 до 3000</h2>
+        </div>
+        <p class="lead reveal" style="--d:80ms">
+          Не покупай всё сразу. Собери 1000–1500, покрась, поиграй — потом расширяй. Порядок ниже — про покупки, а не про готовый ростер: детачменты и прайм-слоты собираются под выбранную доктрину.
+        </p>
+      </div>
+
+      <div class="timeline">
+        <article class="step reveal">
+          <div class="step-node">01</div>
+          <div class="step-body">
+            <span class="step-label">1000–1500 · Старт</span>
+            <h3>Ядро, которое уже играет</h3>
+            <ul class="step-list">
+              <li>2× Combat Force</li>
+              <li>1× Dracosan</li>
+              <li>1× Basilisk/Medusa</li>
+              <li>1× Rapier Direct Fire</li>
+              <li>1× Veletaris Storm (опционально)</li>
+            </ul>
+            <div class="chips"><span class="chip gold">~$590–650</span><span class="chip">1200–1400 pts</span><span class="chip">Ядро</span></div>
+          </div>
+        </article>
+        <article class="step reveal" style="--d:70ms">
+          <div class="step-node">02</div>
+          <div class="step-body">
+            <span class="step-label">1500–2000 · Ветераны</span>
+            <h3>Добавляем велетариев и вторую пушку</h3>
+            <ul class="step-list">
+              <li>+1 Dracosan</li>
+              <li>+2–3 Veletaris Storm</li>
+              <li>+Veletaris Command (конверсия)</li>
+              <li>+1 Rapier Fire Support</li>
+              <li>+1 Charonite Ogryns</li>
+              <li>+1 Russ/Malcador</li>
+            </ul>
+            <div class="chips"><span class="chip gold">+$250–350</span><span class="chip">1500–1800 pts</span></div>
+          </div>
+        </article>
+        <article class="step reveal" style="--d:140ms">
+          <div class="step-node">03</div>
+          <div class="step-body">
+            <span class="step-label">2000–3000 · Полный стек</span>
+            <h3>Добиваем доктрину и центр</h3>
+            <ul class="step-list">
+              <li>+2 Russ/Malcador</li>
+              <li>+1 Artillery</li>
+              <li>+1–2 Aethon</li>
+              <li>+Stormhammer (если 3000)</li>
+              <li>+лаСВинтовки/велетарии</li>
+            </ul>
+            <div class="chips"><span class="chip gold">+$300–500</span><span class="chip">2000–3000 pts</span></div>
+          </div>
+        </article>
+      </div>
+
+      <p class="plan-note reveal"><b>Если хочешь союзный детачмент к легиону</b> — хватит шага 1 плюс Legatine: 20 лаСВинтовок, «Дракошан» и артиллерия уже дают пользу, а командник добавит реакций.</p>
+    </div>
+  </section>
+
+  <!-- avoid -->
+  <section class="section section-alt" id="avoid">
+    <span class="section-ghost" aria-hidden="true">06</span>
+    <div class="container">
+      <div class="section-head">
+        <div class="reveal">
+          <span class="kicker">06 / Красные флаги</span>
+          <h2>Что не покупать на старте</h2>
+        </div>
+        <p class="lead reveal" style="--d:80ms">
+          Это не «плохие модели» — это покупки, которые чаще всего лежат в коробке, пока армия не доросла до 2000–3000.
+        </p>
+      </div>
+
+      <div class="warning-list">
+        <details class="warning" open>
+          <summary><span class="warn-idx">01</span> Valdor, Infernus и Stormhammer <span class="warn-plus">+</span></summary>
+          <p>Valdor — мощная пушка на 36" с центровым креплением; Infernus — короткий огнемёт, который взрывается на 3+; Stormhammer — 500 очков и полпроекта. Сначала ядро, потом центр.</p>
+        </details>
+        <details class="warning">
+          <summary><span class="warn-idx">02</span> 60+ лаСВинтовок сразу <span class="warn-plus">+</span></summary>
+          <p>40 хватает на 2000. 60 — только для Ultima-орды на 3000, и это недели покраски. Начни с 40 и докупи, если реально играешь от пехоты.</p>
+        </details>
+        <details class="warning">
+          <summary><span class="warn-idx">03</span> 6 Aethon <span class="warn-plus">+</span></summary>
+          <p>По отзывам, оружие ощущается слабоватым, BS3; 1–3 в засаде/на фланге — хорошо, 6 — перекач. Aethon не должен быть ядром армии.</p>
+        </details>
+        <details class="warning">
+          <summary><span class="warn-idx">04</span> Смоляные Legacies без идеи <span class="warn-plus">+</span></summary>
+          <p>Aurox, Tarantula, Cyclops, Medicae, Jovan, Companions, Legate Marshal, Thunderer, Destroyer, Minotaur, Macharius, Baneblade. Легальны, но дорого; могут переиздать в пластике.</p>
+        </details>
+        <details class="warning">
+          <summary><span class="warn-idx">05</span> Flyers как «анти-всё» <span class="warn-plus">+</span></summary>
+          <p>BS3 => снапшоты. Lightning — анти-авиация, Thunderbolt — страйфинг; это не ядро армии. Бери, если у противника есть авиация или нужен конкретный сценарий.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- tips -->
+  <section class="section" id="tips">
+    <span class="section-ghost" aria-hidden="true">07</span>
+    <div class="container">
+      <div class="section-head">
+        <div class="reveal">
+          <span class="kicker">07 / Практика</span>
+          <h2>Шесть вещей, которые сэкономят деньги</h2>
+        </div>
+        <p class="lead reveal" style="--d:80ms">
+          Solar Auxilia — дорогая армия. Эти мелочи экономят больше, чем скидка в магазине.
+        </p>
+      </div>
+
+      <div class="bento">
+        <article class="bento-card span-8 reveal">
+          <span class="bento-kicker">01 / Лучшая коробка</span>
+          <h3>Combat Force: цена и содержание</h3>
+          <p>28 миниатюр: 20 лаСВинтовок, 5 командников, 2 Hermes, Leman Russ. Две коробки — это 40 пехотинцев, 2 командника, 4 шагохода и 2 танка.</p>
+          <div class="price-box" style="margin-top:.8rem;background:rgba(0,0,0,.16)">
+            <div class="price-row"><span>20× Lasrifle</span><span>$84</span></div>
+            <div class="price-row"><span>Tactical Command</span><span>$35</span></div>
+            <div class="price-row"><span>2× Hermes</span><span>$72</span></div>
+            <div class="price-row"><span>Leman Russ</span><span>$65</span></div>
+            <div class="price-row total"><span>По отдельности</span><span>≈ $256</span></div>
+            <div class="price-row box"><span>Combat Force</span><span>$170</span></div>
+          </div>
+        </article>
+
+        <article class="bento-card gold span-4 reveal" style="--d:60ms">
+          <span class="bento-kicker">02 / Секрет экономии</span>
+          <div class="big-money">$35</div>
+          <h3>Командник — это конструктор</h3>
+          <p>5-местный набор дешевле любого спец-командника. Из него и пары тел лаСВинтовок собираются Line, Tactical и Veletaris Command. Не покупай пять дорогих наборов.</p>
+          <div class="mini-chips"><span>Line</span><span>Tactical</span><span>Veletaris</span><span class="good">−$100+</span></div>
+        </article>
+
+        <article class="bento-card span-4 reveal">
+          <span class="bento-kicker">03 / Магниты</span>
+          <h3>Магнить всё, что можно</h3>
+          <p>Башни Russ (Strike/Assault/Command), оружие Dracosan (twin lascannon/demolisher), пушки Rapier, оружие Aethon. Один набор — три роли.</p>
+          <div class="mini-chips"><span>Russ</span><span>Dracosan</span><span>Rapier</span><span>Aethon</span></div>
+        </article>
+
+        <article class="bento-card span-4 reveal" style="--d:60ms">
+          <span class="bento-kicker">04 / Материал</span>
+          <h3>Пластик vs смола</h3>
+          <p>Основное ядро — пластик. Смола — только то, что реально нужно под идею.</p>
+          <div class="split-list">
+            <div><h4>Пластик</h4><ul><li>Lasrifle</li><li>Veletaris</li><li>Dracosan</li><li>Russ</li><li>Rapier</li><li>Charonite</li><li>Aethon</li></ul></div>
+            <div><h4>Смола / Expert Kit</h4><ul><li>Vanguard</li><li>Jovan</li><li>часть Legacies</li><li>Stormhammer</li></ul></div>
+          </div>
+        </article>
+
+        <article class="bento-card span-4 reveal" style="--d:120ms">
+          <span class="bento-kicker">05 / Правила</span>
+          <h3>Что купить кроме моделей</h3>
+          <p><b>Liber Auxilia</b> — база. <b>Journal Tactica: Battle of Tallarn Part One</b> — если берёшь mole mortars, опции Charonite или Dracosan Command Tank. Без них часть профилей не собрать.</p>
+          <div class="mini-chips"><span>Liber Auxilia</span><span>Tallarn P1</span><span>Rulebook</span></div>
+        </article>
+
+        <article class="bento-card span-12 reveal">
+          <span class="bento-kicker">06 / Цены и наличие</span>
+          <h3>Официальные цены — только ориентир</h3>
+          <p>Цены выше — US/EU. В России смотри местных продавцов: будет дороже, и не всё в наличии. Combat Force периодически уходит в out of stock — если нет, собери те же киты по отдельности. Точки и правила меняются: сверяйся с актуальным Liber Auxilia и эрратой.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- start -->
+  <section class="section section-alt" id="start">
+    <div class="container">
+      <div class="cta-panel reveal">
+        <span class="kicker" style="justify-content:center">08 / Формула старта</span>
+        <h2>Четыре покупки,<br>с которых всё начинается</h2>
+        <p class="lead">Это не «идеальная армия на 3000», а играбельный костяк, который можно собрать, покрасить и вывести на стол без чувства, что ты купил не то.</p>
+        <div class="cta-grid">
+          <div class="cta-tile"><b>2× Combat Force</b><span>40 лаСВинтовок, 2 командника, 4 Hermes, 2 Russ</span></div>
+          <div class="cta-tile"><b>1× Dracosan</b><span>Транспорт и демолишер в одном корпусе</span></div>
+          <div class="cta-tile"><b>1× Basilisk / Medusa</b><span>S10 при стоянии и barrage</span></div>
+          <div class="cta-tile"><b>1× Rapier Direct</b><span>2 laser destroyer — анти-танк</span></div>
+        </div>
+        <div class="cta-total"><b>≈ $590</b> · 1200–1400 pts · играбельный костяк</div>
+        <button class="btn btn-primary" id="copyBtn" type="button">
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.2" stroke="currentColor" stroke-width="1.2"/><path d="M10.5 5.5V3.7c0-.7-.5-1.2-1.2-1.2H3.7c-.7 0-1.2.5-1.2 1.2v5.6c0 .7.5 1.2 1.2 1.2h1.8" stroke="currentColor" stroke-width="1.2"/></svg>
+          <span id="copyLabel">Скопировать список</span>
+        </button>
+        <span class="copy-state" id="copyState" role="status" aria-live="polite">Скопировано ✓</span>
+        <p class="cta-foot">Дальше: велетарии, вторая артиллерия, Charonite. Танковую роту и суперхэви — вторым проектом.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="32" r="13" fill="none" stroke="#c9a45c" stroke-width="1.5"/>
+          <circle cx="32" cy="32" r="23" fill="none" stroke="rgba(201,164,92,.34)" stroke-width="1" stroke-dasharray="2 4"/>
+          <g stroke="#c9a45c" stroke-width="1.4"><path d="M32 5v9M32 50v9M5 32h9M50 32h9M13 13l6 6M45 45l6 6M51 13l-6 6M19 45l-6 6"/></g>
+          <circle cx="32" cy="32" r="3" fill="#ecd49a"/>
+        </svg>
+        <div>
+          <strong>Solar Auxilia / 3.0</strong>
+          <p>Фанатский гайд по Warhammer: The Horus Heresy — Age of Darkness. Не связан с Games Workshop. Правила, очки и цены меняются; сверяйся с Liber Auxilia и Journal Tactica.</p>
+        </div>
+      </div>
+      <div>
+        <div class="footer-links">
+          <a href="https://www.tabletopbattles.com/goonhammer-reviews-horus-heresy-third-edition-liber-solar-auxilia/" target="_blank" rel="noopener">Goonhammer: Liber Auxilia</a>
+          <a href="https://www.tabletopbattles.com/horus-heresy-tactica-liber-solar-auxilia-units-in-third-edition/" target="_blank" rel="noopener">Goonhammer: юниты</a>
+          <a href="https://1d6chan.miraheze.org/wiki/Age_of_Darkness-Warhammer_30k/3.0_Tactics/Solar_Auxilia" target="_blank" rel="noopener">1d6chan: тактика</a>
+          <a href="https://www.warhammer-community.com/en-gb/articles/tco7zcqb/faction-focus-solar-auxilia" target="_blank" rel="noopener">Warhammer Community</a>
+          <a href="https://www.tabletopbattles.com/tabletop-battles-reviews-journal-tactica-the-battle-of-tallarn-part-one" target="_blank" rel="noopener">Tallarn Part One</a>
+          <a href="https://spikeybits.com/new-horus-heresy-solar-auxilia-combat-force-review" target="_blank" rel="noopener">Combat Force review</a>
+        </div>
+        <p class="footer-meta">Собрано в декабре 2026 · Тир-лист — синтез обзоров, а не истина в последней инстанции<br>Цены — официальные US/EU, очки — ориентировочные</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="Наверх">
+  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 13V3M4 7l4-4 4 4" stroke="currentColor" stroke-width="1.5"/></svg>
+</button>
+
+<script>
+  document.documentElement.classList.add('js');
+  const $ = (sel, ctx = document) => ctx.querySelector(sel);
+  const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
+
+  // header, progress, back-to-top
+  const header = $('#siteHeader');
+  const progressBar = $('#progressBar');
+  const toTop = $('#toTop');
+  let scrollQueued = false;
+  function onScroll(){
+    const y = window.scrollY || document.documentElement.scrollTop;
+    header.classList.toggle('is-scrolled', y > 24);
+    toTop.classList.toggle('is-visible', y > 700);
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    progressBar.style.width = (max > 0 ? (y / max) * 100 : 0) + '%';
+    scrollQueued = false;
+  }
+  window.addEventListener('scroll', () => {
+    if (!scrollQueued) { scrollQueued = true; requestAnimationFrame(onScroll); }
+  }, { passive: true });
+  onScroll();
+
+  toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  // mobile menu
+  const menuToggle = $('#menuToggle');
+  const mobileMenu = $('#mobileMenu');
+  function setMenu(open){
+    menuToggle.classList.toggle('is-open', open);
+    mobileMenu.classList.toggle('is-open', open);
+    menuToggle.setAttribute('aria-expanded', String(open));
+    menuToggle.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+  menuToggle.addEventListener('click', () => setMenu(!mobileMenu.classList.contains('is-open')));
+  $$('#mobileMenu a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+  // reveal on scroll
+  const revealEls = $$('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: .1, rootMargin: '0px 0px -6% 0px' });
+    revealEls.forEach(el => io.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add('is-in'));
+  }
+  // stagger cards inside grids
+  $$('.tier-grid, .info-grid, .bento, .timeline').forEach(grid => {
+    Array.from(grid.children).forEach((child, i) => {
+      child.style.setProperty('--d', Math.min(i, 8) * 55 + 'ms');
+    });
+  });
+
+  // tier filters
+  const filterButtons = $$('.filter-btn');
+  const tierCards = $$('.tier-card');
+  const tierCount = $('#tierCount');
+  function plural(n, one, few, many){
+    const m10 = n % 10, m100 = n % 100;
+    if (m10 === 1 && m100 !== 11) return one;
+    if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return few;
+    return many;
+  }
+  filterButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const filter = btn.dataset.filter;
+      filterButtons.forEach(b => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      let visible = 0;
+      tierCards.forEach(card => {
+        const show = filter === 'all' || card.dataset.tier === filter;
+        card.hidden = !show;
+        if (show) visible++;
+      });
+      tierCount.textContent = visible + ' ' + plural(visible, 'позиция', 'позиции', 'позиций');
+    });
+  });
+
+  // tabs
+  const tabs = $$('.tab');
+  const panels = $$('.tab-panel');
+  function activateTab(tab, focus){
+    tabs.forEach(t => {
+      const on = t === tab;
+      t.classList.toggle('is-active', on);
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+    });
+    panels.forEach(p => {
+      const on = p.id === tab.getAttribute('aria-controls');
+      p.hidden = !on;
+      p.classList.toggle('is-active', on);
+      if (on) $$('.reveal', p).forEach(el => el.classList.add('is-in'));
+    });
+    if (focus) tab.focus();
+  }
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => activateTab(tab));
+    tab.addEventListener('keydown', e => {
+      const i = tabs.indexOf(tab);
+      if (e.key === 'ArrowRight') { e.preventDefault(); activateTab(tabs[(i + 1) % tabs.length], true); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); activateTab(tabs[(i - 1 + tabs.length) % tabs.length], true); }
+      if (e.key === 'Home') { e.preventDefault(); activateTab(tabs[0], true); }
+      if (e.key === 'End') { e.preventDefault(); activateTab(tabs[tabs.length - 1], true); }
+    });
+  });
+
+  // card pointer glow
+  $$('.card').forEach(card => {
+    card.addEventListener('pointermove', e => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+
+  // scroll spy
+  const navLinks = $$('[data-nav]');
+  const spySections = navLinks.map(a => document.getElementById(a.dataset.nav)).filter(Boolean);
+  if ('IntersectionObserver' in window && spySections.length) {
+    const spy = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(a => a.classList.toggle('is-active', a.dataset.nav === entry.target.id));
+        }
+      });
+    }, { rootMargin: '-38% 0px -55% 0px', threshold: 0 });
+    spySections.forEach(s => spy.observe(s));
+  }
+
+  // copy shopping list
+  const copyBtn = $('#copyBtn');
+  const copyLabel = $('#copyLabel');
+  const copyState = $('#copyState');
+  const shoppingList = [
+    'Старт Solar Auxilia (HH 3.0):',
+    '2× Combat Force',
+    '1× Dracosan',
+    '1× Basilisk / Medusa',
+    '1× Rapier Direct Fire',
+    'Опционально: 1× Veletaris Storm'
+  ].join('\n');
+  let copyTimer;
+  async function copyText(text){
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch (err) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+  }
+  copyBtn.addEventListener('click', async () => {
+    const ok = await copyText(shoppingList);
+    if (!ok) return;
+    copyState.classList.add('is-visible');
+    copyLabel.textContent = 'Скопировано';
+    clearTimeout(copyTimer);
+    copyTimer = setTimeout(() => {
+      copyState.classList.remove('is-visible');
+      copyLabel.textContent = 'Скопировать список';
+    }, 2200);
+  });
+
+  // smooth anchor offset for fixed header
+  $$('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', e => {
+      const id = link.getAttribute('href');
+      if (!id || id === '#') return;
+      const target = document.querySelector(id);
+      if (!target) return;
+      e.preventDefault();
+      const top = target.getBoundingClientRect().top + window.scrollY - 76;
+      window.scrollTo({ top, behavior: 'smooth' });
+      history.replaceState(null, '', id);
+    });
+  });
+</script>
+</body>
+</html>
